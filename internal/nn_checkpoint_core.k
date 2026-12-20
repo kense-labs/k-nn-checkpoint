@@ -1,4 +1,4 @@
-namespace core;
+namespace nn_checkpoint_core;
 
 import std;
 

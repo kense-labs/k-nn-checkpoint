@@ -1,7 +1,7 @@
 namespace nn_checkpoint;
 
 import std;
-import .internal.core;
+import .internal.nn_checkpoint_core;
 
 struct RestoreStatus {
     ok:       bool = false,
@@ -17,14 +17,14 @@ fn checkpoint_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn compute_checksum(w: const i64[:], version: i64) -> i64 {
-    return core::weights_checksum(w, version);
+    return nn_checkpoint_core::weights_checksum(w, version);
 }
 
 fn restore_weights(src: const i64[:], dst: i64[:], version: i64, expected_checksum: i64) -> RestoreStatus {
     if version != 1 || src.len < 1 || src.len != dst.len {
         return RestoreStatus { ok: false, rc: 1, .. };
     }
-    let calc_sum = core::weights_checksum(src, version);
+    let calc_sum = nn_checkpoint_core::weights_checksum(src, version);
     if calc_sum != expected_checksum {
         return RestoreStatus { ok: false, rc: 2, checksum: calc_sum, .. };
     }
