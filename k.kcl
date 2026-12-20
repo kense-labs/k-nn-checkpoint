@@ -1,6 +1,6 @@
 package {
     name = "nn_checkpoint"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1718 K 模型检查点 (科学计算与智能 / 神经网络)"

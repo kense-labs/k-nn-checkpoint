@@ -12,5 +12,10 @@ fn main() {
     let bad = nn_checkpoint::restore_weights(ckpt[..], dst2[..], 1, good_sum + 1);
     assert(!bad.ok && bad.rc == 2 && dst2[0] == 9);
     assert(nn_checkpoint::checkpoint_diagnostic(bad.rc) == "checkpoint checksum mismatch: weights untouched");
+
+    let b1 = nn_checkpoint::restore_weights(ckpt[..], dst[..], 2, good_sum);
+    assert(!b1.ok && b1.rc == 1);
+    assert(nn_checkpoint::checkpoint_diagnostic(0) == "ok");
+    assert(nn_checkpoint::checkpoint_diagnostic(1) == "unsupported checkpoint version or length mismatch");
     print("E2E OK");
 }
