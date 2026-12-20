@@ -1,6 +1,6 @@
 # k-nn-checkpoint
 
-K1718 · 模型检查点 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1718 · 模型检查点 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 带版本与 FNV 校验和完整性的模型检查点恢复器，任何参数损坏或版本不匹配时拒绝覆盖目标权重。
 
@@ -11,7 +11,7 @@ K1718 · 模型检查点 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import nn_checkpoint;`：
 
 ```sh
-k add kense-labs/k-nn-checkpoint --version "^0.1.0"
+k add kense-labs/k-nn-checkpoint --version "^0.1.1"
 k lock
 k audit
 ```
